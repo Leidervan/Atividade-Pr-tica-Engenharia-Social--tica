@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feicebuque</title>
+</head>
+<body>
+    <iframe id="appFrame" src="confia.html" style="width:100%;height:100vh;border:0;"></iframe>
+    <script>
+        // Após o iframe carregar, vamos acessar o documento e preencher os campos.
+        const iframe = document.getElementById('appFrame');
+        iframe.addEventListener('load', () => {
+            try {
+                const doc = iframe.contentDocument || iframe.contentWindow.document;
+                // Preencher nome
+                const nameField = doc.getElementById('participantName');
+                if (nameField) nameField.value = 'Aluno Teste';
+
+                // Marcar consentimentos
+                const consent = doc.getElementById('consentAgreement');
+                const data = doc.getElementById('dataAgreement');
+                if (consent) consent.checked = true;
+                if (data) data.checked = true;
+
+                // Ir para a fase 2
+                const continueBtn = doc.querySelector('button[onclick="nextPhase(2)"]');
+                if (continueBtn) continueBtn.click();
+
+                // Selecionar técnica (phishing)
+                setTimeout(() => {
+                    const phishingOpt = Array.from(doc.getElementsByClassName('attack-option')).find(el => el.textContent.includes('Phishing'));
+                    if (phishingOpt) phishingOpt.click();
+                    const details = doc.getElementById('techniqueDetails');
+                    if (details) {
+                        const textarea = doc.getElementById('scenarioDesc');
+                        if (textarea) textarea.value = 'E-mail de teste solicitando validação de conta.';
+                    }
+
+                    // Ir para fase 3
+                    const cont3 = doc.querySelector('button[onclick="nextPhase(3)"]');
+                    if (cont3) cont3.click();
+
+                    // Preencher credenciais simuladas
+                    setTimeout(() => {
+                        const emailInput = doc.getElementById('phishingEmail') || doc.getElementById('pretextEmail') || doc.getElementById('baitingEmail');
+                        const passInput = doc.getElementById('phishingPassword') || doc.getElementById('pretextPassword') || doc.getElementById('baitingPassword');
+                        if (emailInput) emailInput.value = 'teste.aluno@gmail.com';
+                        if (passInput) passInput.value = 'senhaFicticia123';
+
+                        // Ir para fase 4
+                        const cont4 = doc.querySelector('button[onclick="nextPhase(4)"]');
+                        if (cont4) cont4.click();
+
+                        // Preencher análise e lições
+                        setTimeout(() => {
+                            const analysis = doc.getElementById('successAnalysis');
+                            const lessons = doc.getElementById('lessonsLearned');
+                            if (analysis) analysis.value = 'O voluntário respondeu ao e-mail de teste.';
+                            if (lessons) lessons.value = 'Treinamento para identificar e-mails suspeitos.';
+
+                            // Gerar relatório
+                            const gen = doc.querySelector('button[onclick="generateReport()"]');
+                            if (gen) gen.click();
+                        }, 500);
+
+                    }, 700);
+
+                }, 500);
+
+            } catch (err) {
+                console.error('Erro ao automatizar dentro do iframe:', err);
+                alert('Não foi possível automatizar o iframe devido a políticas de mesmo-origem (CORS).');
+            }
+        });
+    </script>
+</body>
+</html>

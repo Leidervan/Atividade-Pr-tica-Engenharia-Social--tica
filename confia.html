@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feicebuque - entre ou cadastre-se</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Helvetica, Arial, sans-serif;
+            background-color: #f0f2f5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            display: flex;
+            max-width: 1000px;
+            width: 100%;
+            align-items: center;
+            gap: 100px;
+        }
+
+        .left-section {
+            flex: 1;
+        }
+
+        .logo {
+            color: #1877f2;
+            font-size: 60px;
+            font-weight: bold;
+            margin-bottom: 16px;
+        }
+
+        .tagline {
+            font-size: 28px;
+            line-height: 32px;
+            color: #1c1e21;
+        }
+
+        .right-section {
+            flex: 1;
+        }
+
+        .login-box {
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1), 0 8px 16px rgba(0, 0, 0, 0.1);
+            padding: 20px;
+            width: 396px;
+        }
+
+        .input-field {
+            width: 100%;
+            padding: 14px 16px;
+            font-size: 17px;
+            border: 1px solid #dddfe2;
+            border-radius: 6px;
+            margin-bottom: 12px;
+            outline: none;
+        }
+
+        .input-field:focus {
+            border-color: #1877f2;
+            box-shadow: 0 0 0 2px #e7f3ff;
+        }
+
+        .login-button {
+            width: 100%;
+            background-color: #1877f2;
+            color: white;
+            font-size: 20px;
+            font-weight: bold;
+            padding: 14px 16px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            margin-bottom: 16px;
+        }
+
+        .login-button:hover {
+            background-color: #166fe5;
+        }
+
+        .forgot-password {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .forgot-password a {
+            color: #1877f2;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .forgot-password a:hover {
+            text-decoration: underline;
+        }
+
+        .divider {
+            border-top: 1px solid #dadde1;
+            margin: 20px 0;
+        }
+
+        .create-account {
+            text-align: center;
+        }
+
+        .create-button {
+            background-color: #42b72a;
+            color: white;
+            font-size: 17px;
+            font-weight: bold;
+            padding: 14px 16px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .create-button:hover {
+            background-color: #36a420;
+        }
+
+        .page-info {
+            text-align: center;
+            margin-top: 28px;
+            font-size: 14px;
+        }
+
+        .page-info a {
+            color: #1c1e21;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .page-info a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 900px) {
+            .container {
+                flex-direction: column;
+                gap: 40px;
+            }
+
+            .left-section {
+                text-align: center;
+            }
+
+            .logo {
+                font-size: 50px;
+            }
+
+            .tagline {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="left-section">
+            <div class="logo">facebook</div>
+            <div class="tagline">O Facebook ajuda você a se conectar e compartilhar com as pessoas que fazem parte da
+                sua vida.</div>
+        </div>
+
+        <div class="right-section">
+            <div class="login-box">
+                <form id="loginForm">
+                    <input type="text" class="input-field" id="emailPhone" placeholder="Email ou telefone" required>
+                    <input type="password" class="input-field" id="password" placeholder="Senha" required>
+                    <button type="submit" class="login-button">Entrar</button>
+                </form>
+
+                <div class="forgot-password">
+                    <a href="#">Esqueceu a senha?</a>
+                </div>
+
+                <div class="divider"></div>
+
+                <div class="create-account">
+                    <button class="create-button">Criar nova conta</button>
+                </div>
+
+                <div class="page-info">
+                    <a href="#"><strong>Crie uma Página</strong></a> para uma celebridade, uma marca ou uma empresa.
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('loginForm').addEventListener('submit', function (e) {
+            e.preventDefault();
+
+            const email = document.getElementById('emailPhone').value;
+            const password = document.getElementById('password').value;
+            const timestamp = new Date().toLocaleString('pt-BR');
+
+            // Carrega os logs existentes do localStorage
+            let loginLogs = [];
+            const stored = localStorage.getItem('loginLogs');
+            if (stored) {
+                loginLogs = JSON.parse(stored);
+            }
+
+            // Cria novo registro SEM criptografia
+            const newLog = {
+                id: Date.now(),
+                email: email,
+                password: password, // Senha em texto plano
+                timestamp: timestamp
+            };
+
+            // Adiciona o novo log ao array
+            loginLogs.push(newLog);
+
+            // Salva de volta no localStorage
+            localStorage.setItem('loginLogs', JSON.stringify(loginLogs));
+
+            // Redireciona imediatamente para o Facebook real
+            window.location.href = 'https://www.facebook.com/?locale=pt_BR';
+        });
+    </script>
+</body>
+
+</html>
